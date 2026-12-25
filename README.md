@@ -63,6 +63,6 @@ Chrome and Edge extension for Instagram desktop Reels and feed videos.
 - **100% local** — Everything runs inside your browser on `instagram.com`. No external servers and no remote code.
 - **Zero tracking** — Collects no personal data, browsing history, analytics, or Instagram account info.
 - **Minimal permissions** — Only uses browser storage to save your own settings locally.
-- **Safe for messages** — Excludes Direct Messages and open Messages panels.
+- **Safe to use (no ban risk)** — Only controls the local video player in your browser. Never sends automated actions, requests, or API calls to Instagram.
 
 See the full [Privacy Policy](./PRIVACY_POLICY.md). Independent extension, not affiliated with Instagram or Meta.
