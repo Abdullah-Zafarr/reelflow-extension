@@ -8,8 +8,6 @@ Chrome and Edge extension for Instagram desktop Reels and feed videos.
 
 ![Background play and floating mini player across browser tabs](./store-assets/01-background-play-mini-player.png)
 
-![Hover speed bar, 5-second skip, and Reels timeline seek bar](./store-assets/02-speed-and-seek-controls.png)
-
 ![Extension popup controls with local-only DM-safe settings](./store-assets/03-popup-controls-privacy.png)
 
 ## Features
