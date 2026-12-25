@@ -12,8 +12,8 @@ Chrome and Edge extension for Instagram desktop Reels and feed videos.
 **Progress bar & video length**  
 <img src="./assets/progress-bar.jpg" width="460" alt="Bottom progress bar with elapsed and total video length" />
 
-**Floating mini player**  
-<img src="./assets/mini-player.jpg" width="220" alt="Instagram Reel playing in a floating Picture-in-Picture mini player window" />
+**Floating mini player & popup controls**  
+<img src="./assets/mini-player.jpg" width="220" alt="Instagram Reel playing in a floating Picture-in-Picture mini player window" />&nbsp;&nbsp;<img src="./assets/popup.png" width="251" alt="ReelFlow extension popup with toggles for background play, Auto Picture-in-Picture, progress bar, and playback speed presets" />
 
 ## Features
 
