@@ -52,12 +52,17 @@ Chrome and Edge extension for Instagram desktop Reels and feed videos.
 - **5-second skip** — Jump forward or rewind 5 seconds from the hover toolbar.
 - **Speed controls (0.5x–3x)** — Adjust in `0.25x` steps, reset to `1.00x`, or keep speed across Reels.
 - **Draggable toolbar** — Move the on-video controls anywhere inside the frame.
-- **Local-only** — Zero tracking, zero analytics, and per-feature toggles in the popup.
+- **Popup toggles** — Turn any feature on or off individually anytime.
 
 ## Shortcuts
 
 `[` slower · `]` faster · `0` / `\` reset to `1.00x` · `P` floating mini player
 
-## Privacy
+## Privacy & Safety
 
-Runs locally on `instagram.com`. See [Privacy Policy](./PRIVACY_POLICY.md). Not affiliated with Instagram or Meta.
+- **100% local** — Everything runs inside your browser on `instagram.com`. No external servers and no remote code.
+- **Zero tracking** — Collects no personal data, browsing history, analytics, or Instagram account info.
+- **Minimal permissions** — Only uses browser storage to save your own settings locally.
+- **Safe for messages** — Excludes Direct Messages and open Messages panels.
+
+See the full [Privacy Policy](./PRIVACY_POLICY.md). Independent extension, not affiliated with Instagram or Meta.
