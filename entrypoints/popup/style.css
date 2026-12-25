@@ -10,7 +10,8 @@
   --ink-primary: #f2f1ed;
   --ink-secondary: #a6a6ad;
   --ink-muted: #8e8e96;
-  --accent-loud: #ff5a36;
+  --accent-loud: #e11d48;
+  --accent-icon: #ff6b84;
   --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -42,7 +43,7 @@ button {
 }
 
 button:focus-visible {
-  outline: 2px solid var(--accent-loud);
+  outline: 2px solid var(--accent-icon);
   outline-offset: 2px;
 }
 

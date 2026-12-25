@@ -39,7 +39,7 @@ function Switch({ checked, disabled, label, onChange }: ToggleProps) {
         className={[
           'pointer-events-none inline-block h-3.5 w-3.5 rounded-full transition-[transform,background-color] duration-150 ease-[var(--ease)]',
           checked
-            ? 'translate-x-[18px] bg-[var(--ink-primary)]'
+            ? 'translate-x-[18px] bg-white'
             : 'translate-x-[2px] bg-[var(--ink-secondary)]',
         ].join(' ')}
       />
@@ -116,8 +116,8 @@ export default function App() {
             <div className="flex items-start gap-3">
               <Headphones
                 size={16}
-                strokeWidth={1.5}
-                className="mt-0.5 shrink-0 text-[var(--accent-loud)]"
+                strokeWidth={1.75}
+                className="mt-0.5 shrink-0 text-[var(--accent-icon)]"
                 aria-hidden="true"
               />
               <div>
@@ -180,8 +180,8 @@ export default function App() {
           <div className="flex items-start gap-3">
             <SlidersHorizontal
               size={16}
-              strokeWidth={1.5}
-              className="mt-0.5 shrink-0 text-[var(--accent-loud)]"
+              strokeWidth={1.75}
+              className="mt-0.5 shrink-0 text-[var(--accent-icon)]"
               aria-hidden="true"
             />
             <div>
@@ -207,8 +207,8 @@ export default function App() {
             <div className="flex items-start gap-3">
               <Gauge
                 size={16}
-                strokeWidth={1.5}
-                className="mt-0.5 shrink-0 text-[var(--accent-loud)]"
+                strokeWidth={1.75}
+                className="mt-0.5 shrink-0 text-[var(--accent-icon)]"
                 aria-hidden="true"
               />
               <div>
@@ -261,7 +261,7 @@ export default function App() {
                 className={[
                   'font-mono-tabular h-8 flex-1 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-void)] text-[13px] font-medium transition-[border-color,color,transform,opacity] duration-150 ease-[var(--ease)]',
                   settings.savedSpeed !== 1
-                    ? 'text-[var(--accent-loud)]'
+                    ? 'text-[var(--accent-icon)]'
                     : 'text-[var(--ink-primary)]',
                   disabledAll || !settings.speedControl
                     ? 'cursor-not-allowed opacity-40'
