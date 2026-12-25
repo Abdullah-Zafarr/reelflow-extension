@@ -1,21 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Gauge, Headphones, ShieldCheck, SlidersHorizontal } from 'lucide-react';
+import { Gauge, Headphones, SlidersHorizontal } from 'lucide-react';
 import {
   DEFAULT_SETTINGS,
   SPEED_PRESETS,
-  formatSpeed,
   formatSpeedFixed,
   loadSettings,
   saveSettings,
   stepSpeed,
   subscribeSettings,
   type ReelFlowSettings,
-  type SpeedPreset,
 } from '../../utils/settings';
-
-const QUICK_SPEED_PRESETS: readonly SpeedPreset[] = [
-  0.5, 1, 1.25, 1.5, 1.75, 2, 3,
-];
 
 interface ToggleProps {
   checked: boolean;
@@ -34,17 +28,19 @@ function Switch({ checked, disabled, label, onChange }: ToggleProps) {
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={[
-        'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors duration-150',
+        'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-[background-color,border-color,opacity] duration-150 ease-[var(--ease)]',
         disabled ? 'cursor-not-allowed opacity-40' : 'cursor-pointer',
         checked
-          ? 'border-transparent bg-[#e11d48]'
-          : 'border-white/15 bg-[#262a33]',
+          ? 'border-transparent bg-[var(--accent-loud)]'
+          : 'border-[var(--border-strong)] bg-[var(--bg-raised)]',
       ].join(' ')}
     >
       <span
         className={[
-          'pointer-events-none inline-block h-3.5 w-3.5 rounded-full bg-white transition-transform duration-150',
-          checked ? 'translate-x-[18px]' : 'translate-x-[3px]',
+          'pointer-events-none inline-block h-3.5 w-3.5 rounded-full transition-[transform,background-color] duration-150 ease-[var(--ease)]',
+          checked
+            ? 'translate-x-[18px] bg-[var(--ink-primary)]'
+            : 'translate-x-[2px] bg-[var(--ink-secondary)]',
         ].join(' ')}
       />
     </button>
@@ -74,36 +70,26 @@ export default function App() {
   const disabledAll = !settings.enabled;
 
   return (
-    <main className="w-[336px] bg-[#0e0f12] p-4 text-[#f4f5f7]">
+    <main className="w-[336px] bg-[var(--bg-void)] text-[var(--ink-primary)]">
       {/* Header */}
-      <header className="flex items-center justify-between border-b border-white/10 pb-3">
-        <div className="flex items-center gap-2.5">
-          <div
+      <header className="flex items-center justify-between border-b border-[var(--border-hairline)] px-4 pt-4 pb-3">
+        <div className="flex items-center gap-3">
+          <img
+            src="/icon/128.png"
+            alt=""
             aria-hidden="true"
-            className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-tr from-[#ffaa33] via-[#e1306c] to-[#833ab4] text-white"
-          >
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 16 16"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M4 3.2L13 8L4 12.8V3.2Z"
-                fill="currentColor"
-                stroke="currentColor"
-                strokeWidth="1.2"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </div>
+            width={28}
+            height={28}
+            className="h-7 w-7 shrink-0"
+          />
           <div>
-            <h1 className="text-[14px] font-semibold leading-tight tracking-[-0.01em] text-[#f4f5f7]">
+            <h1 className="text-[14px] font-medium leading-[1.3] text-[var(--ink-primary)]">
               Reels Background Play
             </h1>
-            <p className="text-[11px] text-[#9ca3af]">
-              {settings.enabled ? 'Active on instagram.com' : 'Paused on instagram.com'}
+            <p className="text-[12px] leading-[1.35] text-[var(--ink-muted)]">
+              {settings.enabled
+                ? 'Active on instagram.com'
+                : 'Paused on instagram.com'}
             </p>
           </div>
         </div>
@@ -119,27 +105,27 @@ export default function App() {
       <section
         aria-label="Playback features"
         className={[
-          'mt-3 space-y-2.5 transition-opacity duration-150',
-          disabledAll ? 'opacity-50' : 'opacity-100',
+          'transition-opacity duration-150 ease-[var(--ease)]',
+          disabledAll ? 'opacity-45' : 'opacity-100',
           !loaded ? 'opacity-80' : '',
         ].join(' ')}
       >
-        {/* Background Play Card */}
-        <div className="rounded-[10px] border border-white/10 bg-[#16181d] p-3">
+        {/* Background Play */}
+        <div className="border-b border-[var(--border-hairline)] px-4 py-3">
           <div className="flex items-start justify-between gap-3">
-            <div className="flex items-start gap-2.5">
+            <div className="flex items-start gap-3">
               <Headphones
                 size={16}
-                strokeWidth={1.75}
-                className="mt-0.5 shrink-0 text-[#ff6b84]"
+                strokeWidth={1.5}
+                className="mt-0.5 shrink-0 text-[var(--accent-loud)]"
                 aria-hidden="true"
               />
               <div>
-                <div className="text-[13px] font-medium text-[#f4f5f7]">
+                <div className="text-[13px] font-medium leading-[1.35] text-[var(--ink-primary)]">
                   Background play
                 </div>
-                <p className="mt-0.5 text-[11px] text-[#9ca3af]">
-                  Keep Reels playing when you switch tabs
+                <p className="mt-0.5 text-[12px] leading-[1.35] text-[var(--ink-muted)]">
+                  Keep playing across tabs
                 </p>
               </div>
             </div>
@@ -151,63 +137,59 @@ export default function App() {
             />
           </div>
 
-          <div className="mt-2.5 flex items-center justify-between border-t border-white/8 pt-2.5">
-            <div>
-              <div className="text-[12px] text-[#d1d5db]">
-                Auto Picture-in-Picture
+          <div className="mt-3 ml-2 space-y-3 border-l border-[var(--border-hairline)] pl-5">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <div className="text-[13px] font-normal leading-[1.35] text-[var(--ink-primary)]">
+                  Auto Picture-in-Picture
+                </div>
+                <p className="mt-0.5 text-[12px] leading-[1.35] text-[var(--ink-muted)]">
+                  Float video on tab switch
+                </p>
               </div>
-              <p className="text-[11px] text-[#9ca3af]">
-                Float on tab switch (turn off to stop; P opens manually)
-              </p>
+              <Switch
+                checked={settings.autoPip}
+                disabled={disabledAll}
+                label="Automatically open Picture-in-Picture when switching tabs"
+                onChange={(autoPip) => update({ autoPip })}
+              />
             </div>
-            <Switch
-              checked={settings.autoPip}
-              disabled={disabledAll}
-              label="Automatically open Picture-in-Picture when switching tabs"
-              onChange={(autoPip) => update({ autoPip })}
-            />
+
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-[13px] font-normal leading-[1.35] text-[var(--ink-primary)]">
+                Include Stories
+              </span>
+              <Switch
+                checked={settings.backgroundPlayStories}
+                disabled={disabledAll || !settings.backgroundPlay}
+                label="Also keep Stories playing in background"
+                onChange={(backgroundPlayStories) =>
+                  update({ backgroundPlayStories })
+                }
+              />
+            </div>
           </div>
 
-          <div className="mt-2.5 flex items-center justify-between border-t border-white/8 pt-2.5">
-            <span className="text-[12px] text-[#d1d5db]">
-              Include Stories in background
-            </span>
-            <Switch
-              checked={settings.backgroundPlayStories}
-              disabled={disabledAll || !settings.backgroundPlay}
-              label="Also keep Stories playing in background"
-              onChange={(backgroundPlayStories) =>
-                update({ backgroundPlayStories })
-              }
-            />
-          </div>
-
-          <div className="mt-2.5 flex items-center gap-1.5 text-[11px] text-[#9ca3af]">
-            <ShieldCheck
-              size={13}
-              strokeWidth={1.75}
-              className="shrink-0 text-[#9ca3af]"
-              aria-hidden="true"
-            />
-            <span>DMs and open Messages panel stay excluded</span>
-          </div>
+          <p className="mt-3 pl-7 text-[12px] leading-[1.35] text-[var(--ink-muted)]">
+            DMs and open Messages stay excluded
+          </p>
         </div>
 
-        {/* Seek Bar Card */}
-        <div className="flex items-center justify-between gap-3 rounded-[10px] border border-white/10 bg-[#16181d] p-3">
-          <div className="flex items-start gap-2.5">
+        {/* Reels Seek Bar */}
+        <div className="flex items-start justify-between gap-3 border-b border-[var(--border-hairline)] px-4 py-3">
+          <div className="flex items-start gap-3">
             <SlidersHorizontal
               size={16}
-              strokeWidth={1.75}
-              className="mt-0.5 shrink-0 text-[#ff6b84]"
+              strokeWidth={1.5}
+              className="mt-0.5 shrink-0 text-[var(--accent-loud)]"
               aria-hidden="true"
             />
             <div>
-              <div className="text-[13px] font-medium text-[#f4f5f7]">
+              <div className="text-[13px] font-medium leading-[1.35] text-[var(--ink-primary)]">
                 Reels seek bar
               </div>
-              <p className="mt-0.5 text-[11px] text-[#9ca3af]">
-                Scrub timeline with elapsed and total time
+              <p className="mt-0.5 text-[12px] leading-[1.35] text-[var(--ink-muted)]">
+                Timeline scrub and duration
               </p>
             </div>
           </div>
@@ -219,22 +201,22 @@ export default function App() {
           />
         </div>
 
-        {/* Playback Speed Card */}
-        <div className="rounded-[10px] border border-white/10 bg-[#16181d] p-3">
+        {/* Playback Speed */}
+        <div className="px-4 pt-3 pb-4">
           <div className="flex items-start justify-between gap-3">
-            <div className="flex items-start gap-2.5">
+            <div className="flex items-start gap-3">
               <Gauge
                 size={16}
-                strokeWidth={1.75}
-                className="mt-0.5 shrink-0 text-[#ff6b84]"
+                strokeWidth={1.5}
+                className="mt-0.5 shrink-0 text-[var(--accent-loud)]"
                 aria-hidden="true"
               />
               <div>
-                <div className="text-[13px] font-medium text-[#f4f5f7]">
+                <div className="text-[13px] font-medium leading-[1.35] text-[var(--ink-primary)]">
                   Playback speed
                 </div>
-                <p className="mt-0.5 text-[11px] text-[#9ca3af]">
-                  Speed pill and keyboard shortcuts
+                <p className="mt-0.5 text-[12px] leading-[1.35] text-[var(--ink-muted)]">
+                  On-video control and shortcuts
                 </p>
               </div>
             </div>
@@ -246,101 +228,75 @@ export default function App() {
             />
           </div>
 
-          <div className="mt-2.5 flex items-center justify-between gap-2">
-            <button
-              type="button"
-              disabled={
-                disabledAll ||
-                !settings.speedControl ||
-                settings.savedSpeed <= SPEED_PRESETS[0]
-              }
-              aria-label="Decrease speed by 0.25"
-              onClick={() =>
-                update({ savedSpeed: stepSpeed(settings.savedSpeed, -1) })
-              }
-              className={[
-                'tabular h-8 w-12 rounded-[6px] bg-[#1e2128] text-[12px] font-semibold text-[#f4f5f7] transition-colors duration-150',
-                disabledAll ||
-                !settings.speedControl ||
-                settings.savedSpeed <= SPEED_PRESETS[0]
-                  ? 'cursor-not-allowed opacity-40'
-                  : 'cursor-pointer hover:bg-[#2a2e38] hover:text-white',
-              ].join(' ')}
-            >
-              −0.25
-            </button>
-            <button
-              type="button"
-              disabled={disabledAll || !settings.speedControl}
-              aria-label="Reset playback speed to 1.00"
-              onClick={() => update({ savedSpeed: 1 })}
-              className={[
-                'tabular flex-1 rounded-[6px] border border-white/10 bg-[#0e0f12] py-1.5 text-[13px] font-semibold transition-colors duration-150',
-                settings.savedSpeed !== 1 ? 'text-[#ff8097]' : 'text-[#f4f5f7]',
-                disabledAll || !settings.speedControl
-                  ? 'cursor-not-allowed opacity-40'
-                  : 'cursor-pointer hover:border-white/20',
-              ].join(' ')}
-            >
-              {formatSpeedFixed(settings.savedSpeed)}×
-            </button>
-            <button
-              type="button"
-              disabled={
-                disabledAll ||
-                !settings.speedControl ||
-                settings.savedSpeed >= SPEED_PRESETS[SPEED_PRESETS.length - 1]
-              }
-              aria-label="Increase speed by 0.25"
-              onClick={() =>
-                update({ savedSpeed: stepSpeed(settings.savedSpeed, 1) })
-              }
-              className={[
-                'tabular h-8 w-12 rounded-[6px] bg-[#1e2128] text-[12px] font-semibold text-[#f4f5f7] transition-colors duration-150',
-                disabledAll ||
-                !settings.speedControl ||
-                settings.savedSpeed >= SPEED_PRESETS[SPEED_PRESETS.length - 1]
-                  ? 'cursor-not-allowed opacity-40'
-                  : 'cursor-pointer hover:bg-[#2a2e38] hover:text-white',
-              ].join(' ')}
-            >
-              +0.25
-            </button>
+          {/* Recessed Speed Deck */}
+          <div className="mt-3 rounded-[14px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-2">
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                disabled={
+                  disabledAll ||
+                  !settings.speedControl ||
+                  settings.savedSpeed <= SPEED_PRESETS[0]
+                }
+                aria-label="Decrease speed by 0.25"
+                onClick={() =>
+                  update({ savedSpeed: stepSpeed(settings.savedSpeed, -1) })
+                }
+                className={[
+                  'tabular h-8 w-12 rounded-[6px] bg-[var(--bg-raised)] text-[12px] font-medium text-[var(--ink-primary)] transition-[background-color,transform,opacity] duration-150 ease-[var(--ease)]',
+                  disabledAll ||
+                  !settings.speedControl ||
+                  settings.savedSpeed <= SPEED_PRESETS[0]
+                    ? 'cursor-not-allowed opacity-40'
+                    : 'cursor-pointer hover:bg-[var(--bg-hover)] active:scale-[0.98]',
+                ].join(' ')}
+              >
+                −0.25
+              </button>
+              <button
+                type="button"
+                disabled={disabledAll || !settings.speedControl}
+                aria-label="Reset playback speed to 1.00"
+                onClick={() => update({ savedSpeed: 1 })}
+                className={[
+                  'font-mono-tabular h-8 flex-1 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--bg-void)] text-[13px] font-medium transition-[border-color,color,transform,opacity] duration-150 ease-[var(--ease)]',
+                  settings.savedSpeed !== 1
+                    ? 'text-[var(--accent-loud)]'
+                    : 'text-[var(--ink-primary)]',
+                  disabledAll || !settings.speedControl
+                    ? 'cursor-not-allowed opacity-40'
+                    : 'cursor-pointer hover:border-[var(--border-strong)] active:scale-[0.98]',
+                ].join(' ')}
+              >
+                {formatSpeedFixed(settings.savedSpeed)}×
+              </button>
+              <button
+                type="button"
+                disabled={
+                  disabledAll ||
+                  !settings.speedControl ||
+                  settings.savedSpeed >= SPEED_PRESETS[SPEED_PRESETS.length - 1]
+                }
+                aria-label="Increase speed by 0.25"
+                onClick={() =>
+                  update({ savedSpeed: stepSpeed(settings.savedSpeed, 1) })
+                }
+                className={[
+                  'tabular h-8 w-12 rounded-[6px] bg-[var(--bg-raised)] text-[12px] font-medium text-[var(--ink-primary)] transition-[background-color,transform,opacity] duration-150 ease-[var(--ease)]',
+                  disabledAll ||
+                  !settings.speedControl ||
+                  settings.savedSpeed >= SPEED_PRESETS[SPEED_PRESETS.length - 1]
+                    ? 'cursor-not-allowed opacity-40'
+                    : 'cursor-pointer hover:bg-[var(--bg-hover)] active:scale-[0.98]',
+                ].join(' ')}
+              >
+                +0.25
+              </button>
+            </div>
           </div>
 
-          <div
-            role="radiogroup"
-            aria-label="Quick playback speeds"
-            className="mt-2 grid grid-cols-7 gap-1"
-          >
-            {QUICK_SPEED_PRESETS.map((preset: SpeedPreset) => {
-              const active = settings.savedSpeed === preset;
-              return (
-                <button
-                  key={preset}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  disabled={disabledAll || !settings.speedControl}
-                  onClick={() => update({ savedSpeed: preset })}
-                  className={[
-                    'tabular rounded-[6px] py-1.5 text-[11px] font-semibold transition-colors duration-150',
-                    disabledAll || !settings.speedControl
-                      ? 'cursor-not-allowed opacity-40'
-                      : 'cursor-pointer',
-                    active
-                      ? 'bg-[#e11d48] text-white'
-                      : 'bg-[#1e2128] text-[#d1d5db] hover:bg-[#2a2e38] hover:text-white',
-                  ].join(' ')}
-                >
-                  {formatSpeed(preset)}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="mt-2.5 flex items-center justify-between border-t border-white/8 pt-2.5">
-            <span className="text-[12px] text-[#d1d5db]">
+          <div className="mt-3 flex items-center justify-between gap-3">
+            <span className="text-[13px] font-normal leading-[1.35] text-[var(--ink-primary)]">
               Keep speed across Reels
             </span>
             <Switch
@@ -352,34 +308,6 @@ export default function App() {
           </div>
         </div>
       </section>
-
-      {/* Keyboard Shortcuts Footer */}
-      <footer className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5 text-[11px] text-[#9ca3af]">
-        <span className="flex items-center gap-1">
-          <kbd className="tabular rounded border border-white/15 bg-[#16181d] px-1.5 py-0.5 text-[10px] font-semibold text-[#f4f5f7]">
-            [
-          </kbd>
-          <span>Slower</span>
-        </span>
-        <span className="flex items-center gap-1">
-          <kbd className="tabular rounded border border-white/15 bg-[#16181d] px-1.5 py-0.5 text-[10px] font-semibold text-[#f4f5f7]">
-            ]
-          </kbd>
-          <span>Faster</span>
-        </span>
-        <span className="flex items-center gap-1">
-          <kbd className="tabular rounded border border-white/15 bg-[#16181d] px-1.5 py-0.5 text-[10px] font-semibold text-[#f4f5f7]">
-            0
-          </kbd>
-          <span>Reset</span>
-        </span>
-        <span className="flex items-center gap-1">
-          <kbd className="tabular rounded border border-white/15 bg-[#16181d] px-1.5 py-0.5 text-[10px] font-semibold text-[#f4f5f7]">
-            P
-          </kbd>
-          <span>PiP</span>
-        </span>
-      </footer>
     </main>
   );
 }
