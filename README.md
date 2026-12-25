@@ -1,6 +1,19 @@
+<img src="./public/icon/128.png" width="56" height="56" alt="ReelFlow logo" />
+
 # ReelFlow
 
 Chrome and Edge extension for Instagram desktop Reels and feed videos.
+
+## Preview
+
+**Speed & 5-second skip bar**  
+<img src="./assets/speed-bar.jpg" width="257" alt="Hover toolbar with 1.00 speed readout, 5-second skip buttons, speed step controls, and mini player toggle" />
+
+**Progress bar & video length**  
+<img src="./assets/progress-bar.jpg" width="460" alt="Bottom progress bar with elapsed and total video length" />
+
+**Floating mini player**  
+<img src="./assets/mini-player.jpg" width="220" alt="Instagram Reel playing in a floating Picture-in-Picture mini player window" />
 
 ## Features
 
