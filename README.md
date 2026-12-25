@@ -20,10 +20,6 @@ Chrome and Edge extension for Instagram desktop Reels and feed videos.
 - **Draggable toolbar** — Move the on-video controls anywhere inside the frame.
 - **Popup toggles** — Turn any feature on or off individually anytime.
 
-## Shortcuts
-
-`[` slower · `]` faster · `0` / `\` reset to `1.00x` · `P` floating mini player
-
 ## Privacy & Safety
 
 - **100% local** — Everything runs inside your browser on `instagram.com`. No external servers and no remote code.
