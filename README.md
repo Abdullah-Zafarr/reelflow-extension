@@ -6,43 +6,11 @@ Chrome and Edge extension for Instagram desktop Reels and feed videos.
 
 ## Preview
 
-<table>
-  <thead>
-    <tr>
-      <th align="center">Speed &amp; 5-second skip bar</th>
-      <th align="center">Progress bar &amp; video length</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center" valign="middle">
-        <img src="./assets/speed-bar.png" width="257" alt="Hover toolbar with 1.00 speed readout, 5-second skip buttons, speed step controls, and mini player toggle" />
-      </td>
-      <td align="center" valign="middle">
-        <img src="./assets/progress-bar.png" width="360" alt="Bottom progress bar with elapsed and total video length" />
-      </td>
-    </tr>
-  </tbody>
-</table>
+![Background play and floating mini player across browser tabs](./store-assets/01-background-play-mini-player.png)
 
-<table>
-  <thead>
-    <tr>
-      <th align="center">Floating mini player</th>
-      <th align="center">Extension popup</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center" valign="middle">
-        <img src="./assets/mini-player.png" width="220" alt="Instagram Reel playing in a floating Picture-in-Picture mini player window" />
-      </td>
-      <td align="center" valign="middle">
-        <img src="./assets/popup.png" width="298" alt="ReelFlow extension popup with toggles for background play, Auto Picture-in-Picture, Reels seek bar, and playback speed" />
-      </td>
-    </tr>
-  </tbody>
-</table>
+![Hover speed bar, 5-second skip, and Reels timeline seek bar](./store-assets/02-speed-and-seek-controls.png)
+
+![Extension popup controls with local-only DM-safe settings](./store-assets/03-popup-controls-privacy.png)
 
 ## Features
 
