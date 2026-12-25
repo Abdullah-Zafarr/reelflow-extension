@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# WXT build and generated files
+.output/
+.wxt/
+
+# Logs and caches
+*.log
+npm-debug.log*
+.vitest/
+coverage/
+
+# Environment and OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
