@@ -4,6 +4,8 @@
 
 Chrome and Edge extension for Instagram desktop Reels and feed videos.
 
+**[Install on Chrome Web Store](https://chromewebstore.google.com/detail/hfdofblligboalaebfgpkekpkihnflkn)** (works on Chrome, Brave, Edge, Arc, and Vivaldi)
+
 ## Preview
 
 ![Background play and floating mini player across browser tabs](./store-assets/01-background-play-mini-player.png)
